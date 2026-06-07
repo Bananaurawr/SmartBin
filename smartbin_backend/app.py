@@ -12,7 +12,6 @@ CORS(app)
 # This stores only while the backend is running.
 bins_data = {}
 
-
 def get_status(fill_level):
     if fill_level >= 80:
         return "Full"
@@ -20,7 +19,7 @@ def get_status(fill_level):
         return "Medium"
     return "Empty"
 
-
+# Check if incoming telemetry data is valid
 def validate_telemetry(data):
     required_fields = ["bin_id", "fill_level", "lat", "lng", "timestamp"]
 
@@ -44,7 +43,7 @@ def validate_telemetry(data):
 
     return True, None
 
-
+# Backend API endpoints
 @app.route("/")
 def home():
     return jsonify({
